@@ -1,0 +1,70 @@
+---
+layout: null
+sitemap: false
+---
+{%- assign base = site.url | append: site.baseurl -%}
+{%- assign fichas = site.pages | where: "layout", "pagina" | where: "lang", "es" | where_exp: "p", "p.url contains '/seguro-'" | sort: "url" -%}
+{%- assign paginas_blog = site.pages | where: "layout", "pagina" | where: "lang", "es" | sort: "url" -%}
+# Retuerto y Asociados, Correduría de Seguros
+
+> Correduría de seguros independiente con sede en Santa Cruz de Tenerife (Canarias, España), en activo desde 1992. Como corredores representamos al asegurado, no a la aseguradora: analizamos las ofertas de varias compañías y asesoramos a particulares, comercios, autónomos y empresas en todo el territorio nacional.
+
+- Inscrita en el Registro Administrativo Especial de Mediadores de Seguros de la DGSFP con la clave J-2690.
+- Dirección: C/ Calderón de la Barca, Nº 2 of. 3, 38005 Santa Cruz de Tenerife.
+- Teléfonos: 922 235 203 y 922 254 798. WhatsApp: 667 420 381. Correo: info@retuertoyasociados.com.
+- Horario: lunes a jueves de 9 a 16 h, viernes de 9 a 15 h; en agosto, de lunes a viernes de 9 a 14 h.
+- Idiomas de la web: español (principal) e inglés ({{ base }}/en/).
+- La web informa de forma general sobre los seguros; las coberturas, exclusiones y precios concretos dependen de cada compañía y de cada póliza, y se confirman en un presupuesto personalizado.
+
+## La correduría
+
+- [Inicio]({{ base }}/): presentación de la correduría y acceso a todos los seguros.
+- [Conócenos]({{ base }}/conocenos.html): historia y forma de trabajar de la correduría.
+- [Contacto]({{ base }}/contacto.html): teléfonos, correo, dirección y formulario de contacto.
+- [Presupuesto gratis]({{ base }}/presupuesto-gratis.html): solicitud de presupuesto sin compromiso.
+- [Comparativa personalizada]({{ base }}/comparativa-personalizada.html): comparativa de ofertas a medida.
+- [Consultoría para empresas]({{ base }}/consultoria.html): asesoramiento en seguros para empresas.
+- [Gerencia de riesgos]({{ base }}/gerencia-de-riesgos.html): análisis y gestión de los riesgos de la empresa.
+- [Asistencia]({{ base }}/asistencia.html): qué hacer en caso de siniestro.
+- [Teléfonos de asistencia]({{ base }}/telefonos-de-asistencia.html): el número de asistencia de cada aseguradora.
+- [Diccionario de seguros]({{ base }}/diccionario-de-seguros.html): los términos de una póliza explicados sin tecnicismos.
+
+## Seguros por tipo de cliente
+
+- [Seguros para particulares]({{ base }}/particulares.html)
+- [Seguros para comercios y autónomos]({{ base }}/comercios-autonomos.html)
+- [Seguros para empresas]({{ base }}/empresas.html)
+- [Seguros especiales]({{ base }}/especiales.html): coberturas que no suelen estar en una póliza estándar.
+
+{% assign grupos = "particulares|Particulares,comercios|Comercios y autónomos,empresas|Empresas" | split: "," -%}
+{% for grupo in grupos -%}
+{%- assign clave = grupo | split: "|" | first -%}
+{%- assign etiqueta = grupo | split: "|" | last -%}
+## Fichas de seguro: {{ etiqueta }}
+
+{% for p in fichas -%}
+{%- assign sufijo = "-" | append: clave | append: ".html" -%}
+{%- if p.url contains sufijo -%}
+- [{{ p.title | split: " · " | first | split: " | " | first }}]({{ base }}{{ p.url }}): {{ p.description }}
+{% endif -%}
+{%- endfor %}
+{% endfor -%}
+## Guías y publicaciones del blog
+
+- [Blog]({{ base }}/blog/): guías por seguro, publicaciones, boletines y archivo.
+{% for p in paginas_blog -%}
+{%- if p.url contains "/blog/guias/" or p.url contains "/blog/publicaciones/" -%}
+{%- if p.content contains 'class="articulo-body"' -%}
+- [{{ p.title | split: " | " | first }}]({{ base }}{{ p.url }}): {{ p.description }}
+{% endif -%}
+{%- endif -%}
+{%- endfor %}
+## Optional
+
+- [Boletines]({{ base }}/blog/boletines/): boletines informativos de la correduría.
+- [Archivo]({{ base }}/blog/archivo/): notas sobre la COVID-19 y la erupción del volcán de La Palma.
+- [Información previa al cliente]({{ base }}/informacion-previa-a-facilitar-al-cliente.html): información legal sobre la actividad de la correduría.
+- [Política de transparencia]({{ base }}/politica-de-transparencia.html)
+- [Aviso legal]({{ base }}/aviso-legal.html)
+- [Política de privacidad]({{ base }}/politica-de-privacidad.html)
+- [Sitemap]({{ base }}/sitemap.xml): todas las páginas de la web en español e inglés.
