@@ -1,0 +1,4 @@
+{%- comment -%} Línea de fecha y autor bajo el título de cada artículo del blog. {%- endcomment -%}
+{%- if page.fecha -%}{%- assign _af = page.fecha | append: "" -%}{%- else -%}{%- assign _af = page.date | date: "%Y-%m-%d" -%}{%- endif -%}
+{%- assign _an = _af | split: "-" | size -%}
+<p class="articulo-meta"><time datetime="{{ _af }}">{% if page.lang == "en" %}{% if _an == 3 %}Published on{% else %}Published in{% endif %}{% else %}{% if _an == 3 %}Publicado el{% else %}Publicado en{% endif %}{% endif %} {% include fecha-texto.html f=_af lang=page.lang %}</time>{% if page.revisado %} · {% if page.lang == "en" %}Updated on{% else %}Actualizado el{% endif %} <time datetime="{{ page.revisado }}">{% include fecha-texto.html f=page.revisado lang=page.lang %}</time>{% endif %} · <a href="{{ site.baseurl }}/{% if page.lang == "en" %}en/{% endif %}conocenos.html">Retuerto y Asociados</a></p>

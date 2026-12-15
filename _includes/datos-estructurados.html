@@ -3,7 +3,7 @@
 {%- assign org_id = base_abs | append: "/#correduria" -%}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"InsuranceAgency","@id":{{ org_id | jsonify }},
-"name":"Retuerto y Asociados, Correduría de Seguros","alternateName":"Retuerto y Asociados",
+"name":"Retuerto y Asociados, Correduría de Seguros","alternateName":["Retuerto y Asociados","Retuerto Seguros"],
 "url":{{ base_abs | append: "/" | jsonify }},"logo":{{ base_abs | append: "/assets/logo.png" | jsonify }},
 "image":{{ base_abs | append: "/assets/compartir.png" | jsonify }},
 "telephone":"+34 922 235 203","email":"info@retuertoyasociados.com","foundingDate":"1992",
@@ -67,12 +67,32 @@
 ]}
 </script>
 {%- endif -%}
+{%- if page.lang == "en" -%}{%- assign blog_id = base_abs | append: "/en/blog/#blog" -%}{%- else -%}{%- assign blog_id = base_abs | append: "/blog/#blog" -%}{%- endif -%}
 {%- if es_articulo -%}
-{%- assign titular = content | split: '<h1>' | slice: 1 | first | split: '</h1>' | first | strip_html | replace: "&amp;", "&" | replace: "&#x27;", "'" | replace: "&quot;", '"' | strip %}
+{%- assign titular = content | split: '<h1>' | slice: 1 | first | split: '</h1>' | first | strip_html | replace: "&amp;", "&" | replace: "&#x27;", "'" | replace: "&quot;", '"' | strip -%}
+{%- if page.fecha -%}{%- assign publicado = page.fecha | append: "" -%}{%- else -%}{%- assign publicado = page.date | date: "%Y-%m-%d" -%}{%- endif -%}
+{%- if page.revisado -%}{%- assign modificado = page.revisado | append: "" -%}{%- else -%}{%- assign modificado = publicado -%}{%- endif -%}
+{%- if page.imagen -%}{%- assign foto = page.imagen -%}
+{%- elsif content contains '-cab-1280.webp' -%}{%- assign foto = content | split: '-cab-1280.webp' | first | split: 'assets/img/' | last -%}
+{%- else -%}{%- assign foto = "" -%}{%- endif -%}
+{%- if foto != "" -%}{%- assign foto_url = base_abs | append: "/assets/img/" | append: foto | append: "-cab-1920.webp" -%}{%- else -%}{%- assign foto_url = base_abs | append: "/assets/compartir.png" -%}{%- endif %}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":{{ titular | jsonify }},"description":{{ page.description | jsonify }},
-"inLanguage":"{% if page.lang == "en" %}en{% else %}es{% endif %}","mainEntityOfPage":{{ url_propia | jsonify }},
-"image":{{ base_abs | append: "/assets/compartir.png" | jsonify }},{% if page.actualizado %}"dateModified":{{ page.actualizado | date: "%Y-%m-%d" | jsonify }},{% endif %}
-"author":{"@id":{{ org_id | jsonify }}},"publisher":{"@id":{{ org_id | jsonify }}}}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ titular | truncate: 110 | jsonify }},"description":{{ page.description | jsonify }},
+"inLanguage":"{% if page.lang == "en" %}en{% else %}es{% endif %}","mainEntityOfPage":{{ url_propia | jsonify }},"url":{{ url_propia | jsonify }},
+"image":{{ foto_url | jsonify }},"datePublished":{{ publicado | jsonify }},"dateModified":{{ modificado | jsonify }},{% if page.categoria %}"articleSection":{{ page.categoria | jsonify }},{% endif %}
+"author":{"@type":"Organization","@id":{{ org_id | jsonify }},"name":"Retuerto y Asociados","url":{{ base_abs | append: "/conocenos.html" | jsonify }}},
+"publisher":{"@type":"Organization","@id":{{ org_id | jsonify }},"name":"Retuerto y Asociados, Correduría de Seguros","logo":{"@type":"ImageObject","url":{{ base_abs | append: "/assets/logo.png" | jsonify }}}},
+"isPartOf":{"@type":"Blog","@id":{{ blog_id | jsonify }}}}
+</script>
+{%- endif -%}
+{%- if page.url == "/blog/" or page.url == "/en/blog/" -%}
+{%- assign _ba = site.actualidad | where_exp: "d", "d.date <= site.time" | where: "lang", page.lang | sort: "date" | reverse -%}
+{%- assign _bp = site.pages | where_exp: "p", "p.fecha" | where: "lang", page.lang | sort: "fecha" | reverse -%}
+{%- assign _bt = _ba | concat: _bp %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Blog","@id":{{ blog_id | jsonify }},"url":{{ url_propia | jsonify }},
+"name":"{% if page.lang == "en" %}Retuerto y Asociados blog{% else %}Blog de Retuerto y Asociados{% endif %}","description":{{ page.description | jsonify }},
+"inLanguage":"{% if page.lang == "en" %}en{% else %}es{% endif %}","publisher":{"@id":{{ org_id | jsonify }}},
+"blogPost":[{% for p in _bt limit: 12 %}{% if p.fecha %}{% assign _pf = p.fecha | append: "" %}{% else %}{% assign _pf = p.date | date: "%Y-%m-%d" %}{% endif %}{"@type":"BlogPosting","headline":{{ p.titulo | default: p.title | split: " | " | first | jsonify }},"url":{{ base_abs | append: p.url | jsonify }},"datePublished":{{ _pf | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
 </script>
 {%- endif %}

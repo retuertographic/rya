@@ -1,0 +1,31 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- assign base = site.url | append: site.baseurl -%}
+{%- assign _fa = site.actualidad | where_exp: "d", "d.date <= site.time" | where: "lang", "en" | sort: "date" | reverse -%}
+{%- assign _fp = site.pages | where_exp: "p", "p.fecha" | where: "lang", "en" | sort: "fecha" | reverse -%}
+{%- assign _ft = _fa | concat: _fp %}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Retuerto y Asociados blog, Insurance Brokers</title>
+    <link>{{ base }}/en/blog/</link>
+    <atom:link href="{{ base }}/en/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Insurance articles by Retuerto y Asociados, insurance brokers in Santa Cruz de Tenerife since 1992.</description>
+    <language>en-GB</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+{%- for p in _ft limit: 30 %}
+{%- if p.fecha -%}{%- assign _f = p.fecha | append: "" -%}{%- else -%}{%- assign _f = p.date | date: "%Y-%m-%d" -%}{%- endif -%}
+{%- assign _n = _f | split: "-" | size -%}
+{%- if _n == 1 -%}{%- assign _f = _f | append: "-01-01" -%}{%- elsif _n == 2 -%}{%- assign _f = _f | append: "-01" -%}{%- endif %}
+    <item>
+      <title>{{ p.titulo | default: p.title | split: " | " | first | xml_escape }}</title>
+      <link>{{ base }}{{ p.url }}</link>
+      <guid isPermaLink="true">{{ base }}{{ p.url }}</guid>
+      <pubDate>{{ _f | append: "T08:00:00+00:00" | date_to_rfc822 }}</pubDate>
+      <description>{{ p.description | xml_escape }}</description>
+    </item>
+{%- endfor %}
+  </channel>
+</rss>

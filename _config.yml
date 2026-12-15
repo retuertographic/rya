@@ -8,8 +8,19 @@ baseurl: ""
 # Sin tema: la web lleva su propio CSS (assets/styles.css).
 theme: null
 
+# Fechas en hora de Canarias. Los artículos con fecha futura no se publican hasta su día:
+# la tarea diaria .github/workflows/publicar-articulos.yml reconstruye la web cuando toca.
+timezone: Atlantic/Canary
+future: false
+
+# Artículos de «Actualidad» (ES y EN), con su fecha de publicación en el campo date.
+collections:
+  actualidad:
+    output: true
+
 exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
   - vendor
+  - .github

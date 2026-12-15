@@ -34,6 +34,22 @@ Sitio web bilingüe, generado con Jekyll por GitHub Pages, de Retuerto y Asociad
 - Las direcciones antiguas indexadas que se localizaron tienen además su propia redirección
   (carpetas `blog-retuertoseguros/`, `tienda-seguros-online-tenerife/`, `seguros-para-…-tenerife/`…).
 
+## Blog: fechas y publicación programada
+
+- Cada artículo lleva su fecha de publicación real en el campo `fecha` (`AAAA-MM-DD`, o `AAAA-MM` / `AAAA` cuando
+  solo se conoce el mes o el año: boletines antiguos fechados por su título o, si no lo tienen, por el número de
+  documento de Scribd; notas de la COVID y del volcán por su texto). Se muestra bajo el título
+  («Publicado el… · Retuerto y Asociados»), en las tarjetas y en los listados de boletines.
+- Si un artículo se revisa y se pone al día de verdad, añade `revisado: "AAAA-MM-DD"`: se muestra
+  «Actualizado el…» y pasa a `dateModified` en los datos estructurados.
+- **Actualidad** (`_actualidad/`, colección de Jekyll): un archivo por artículo e idioma, con `date` (día de
+  publicación), `permalink`, `imagen`, `imagen_alt`, `categoria` y `titulo`. Jekyll no publica los de fecha
+  futura (`future: false`); la tarea diaria `.github/workflows/publicar-articulos.yml` reconstruye la web el
+  día que toca. El blog, la página de Actualidad, «Lo último en nuestro Blog» de la portada, el sitemap,
+  `llms.txt` y los feeds RSS (`/feed.xml`, `/en/feed.xml`) se actualizan solos.
+- Datos estructurados: `BlogPosting` en cada artículo (autor y editor: Retuerto y Asociados) y `Blog` en la
+  portada del blog.
+
 ## Estructura con Jekyll (partials)
 
 GitHub Pages monta la web con Jekyll al publicar; el visitante recibe HTML estático.

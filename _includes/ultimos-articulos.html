@@ -1,0 +1,8 @@
+{%- comment -%} Últimos artículos con foto, del más reciente al más antiguo: primero los de Actualidad
+(ya publicados: los de fecha futura no existen hasta su día) y después las guías y publicaciones.
+Parámetros: lang ("es" o "en"), n (número de tarjetas), solo_actualidad (true para no añadir el resto). {%- endcomment -%}
+{%- assign _ua = site.actualidad | where_exp: "d", "d.date <= site.time" | where: "lang", include.lang | sort: "date" | reverse -%}
+{%- if include.solo_actualidad -%}{%- assign _ut = _ua -%}{%- else -%}
+{%- assign _up = site.pages | where_exp: "p", "p.imagen" | where: "lang", include.lang | sort: "fecha" | reverse -%}
+{%- assign _ut = _ua | concat: _up -%}{%- endif -%}
+{%- for p in _ut limit: include.n -%}{% include tarjeta-articulo.html p=p %}{%- endfor -%}

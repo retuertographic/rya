@@ -1,0 +1,56 @@
+# Publica los artículos de Actualidad en su fecha.
+# Jekyll no genera los artículos con fecha futura (future: false en _config.yml), así que basta con
+# reconstruir la web el día que toca. Cada mañana se comprueba si algún artículo de _actualidad tiene
+# la fecha de hoy (hora de Canarias); si es así, se anota en _data/publicacion.yml y se pide a
+# GitHub Pages que reconstruya la web. El commit diario también mantiene activa esta tarea programada.
+name: Publicar artículos programados
+
+on:
+  schedule:
+    # 06:05 UTC = 06:05 en invierno y 07:05 en verano, hora de Canarias.
+    - cron: "5 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publicar-articulos
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar la web
+        uses: actions/checkout@v4
+
+      - name: Comprobar si hay artículos para hoy
+        id: hoy
+        run: |
+          HOY=$(TZ=Atlantic/Canary date +%F)
+          echo "hoy=$HOY" >> "$GITHUB_OUTPUT"
+          if grep -l "^date: $HOY" _actualidad/*.html 2>/dev/null; then
+            echo "publicar=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No hay artículos con fecha $HOY."
+          fi
+
+      - name: Anotar la publicación
+        if: steps.hoy.outputs.publicar == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          printf '# Fecha de la última publicación automática (la actualiza .github/workflows/publicar-articulos.yml).\nultima: "%s"\n' "${{ steps.hoy.outputs.hoy }}" > _data/publicacion.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/publicacion.yml
+          git diff --cached --quiet || git commit -m "Publicar los artículos del ${{ steps.hoy.outputs.hoy }}"
+          git push
+
+      - name: Reconstruir la web en GitHub Pages
+        if: steps.hoy.outputs.publicar == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds"

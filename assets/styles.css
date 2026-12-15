@@ -720,3 +720,10 @@ html.e404-en:not(.e404-listo) body > footer.site{visibility:hidden}
 .card.con-foto{overflow:hidden}
 .card .card-foto{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/10;object-fit:cover;margin:-24px -24px 18px}
 .card.con-foto .ico{display:none}
+
+/* Fecha y autor de los artículos del blog */
+.page-head .articulo-meta{margin:14px 0 0;font-size:14px;color:#C5DACE}
+.page-head .articulo-meta a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.card .card-fecha{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+.card .card-fecha + .more{margin-top:6px}
+.boletin .boletin-fecha{margin-left:auto;white-space:nowrap;font-size:12.5px;color:var(--muted);font-weight:400}

@@ -49,9 +49,16 @@ sitemap: false
 {% endif -%}
 {%- endfor %}
 {% endfor -%}
+## Actualidad (un artículo nuevo cada quince días)
+
+- [Actualidad]({{ base }}/blog/actualidad/): artículos de temporada sobre seguros, con su fecha de publicación.
+{% assign _la = site.actualidad | where_exp: "d", "d.date <= site.time" | where: "lang", "es" | sort: "date" | reverse -%}
+{% for p in _la -%}
+- [{{ p.titulo }}]({{ base }}{{ p.url }}) ({{ p.date | date: "%Y-%m-%d" }}): {{ p.description }}
+{% endfor %}
 ## Guías y publicaciones del blog
 
-- [Blog]({{ base }}/blog/): guías por seguro, publicaciones, boletines y archivo.
+- [Blog]({{ base }}/blog/): actualidad, guías por seguro, publicaciones, boletines y archivo. Cada artículo indica su fecha de publicación. Feed RSS: {{ base }}/feed.xml
 {% for p in paginas_blog -%}
 {%- if p.url contains "/blog/guias/" or p.url contains "/blog/publicaciones/" -%}
 {%- if p.content contains 'class="articulo-body"' -%}

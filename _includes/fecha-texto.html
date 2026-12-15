@@ -1,0 +1,9 @@
+{%- comment -%} Fecha legible a partir de una fecha ISO completa (2026-09-25), de mes (2021-09) o de año (2016).
+Uso: {% include fecha-texto.html f="2021-09" lang="es" %} {%- endcomment -%}
+{%- assign _ft = include.f | append: "" | split: "-" -%}
+{%- if include.lang == "en" -%}{%- assign _fm = "January,February,March,April,May,June,July,August,September,October,November,December" | split: "," -%}
+{%- else -%}{%- assign _fm = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," -%}{%- endif -%}
+{%- if _ft.size > 1 -%}{%- assign _fi = _ft[1] | plus: 0 | minus: 1 -%}{%- endif -%}
+{%- if _ft.size == 3 -%}{%- assign _fd = _ft[2] | plus: 0 -%}{%- if include.lang == "en" -%}{{ _fd }} {{ _fm[_fi] }} {{ _ft[0] }}{%- else -%}{{ _fd }} de {{ _fm[_fi] }} de {{ _ft[0] }}{%- endif -%}
+{%- elsif _ft.size == 2 -%}{%- if include.lang == "en" -%}{{ _fm[_fi] }} {{ _ft[0] }}{%- else -%}{{ _fm[_fi] }} de {{ _ft[0] }}{%- endif -%}
+{%- else -%}{{ _ft[0] }}{%- endif -%}
