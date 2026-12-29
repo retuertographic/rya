@@ -82,6 +82,17 @@
     var u = p.u ? 'granted' : 'denied';
     gtag('consent', 'update', { analytics_storage: p.e ? 'granted' : 'denied', ad_storage: u, ad_user_data: u, ad_personalization: u });
     dl.push({ event: 'consentimiento_actualizado' });
+    // Tag Manager se carga al aceptar, no antes. Al rechazar se borran las cookies de Analytics que hubiera.
+    if (p.e || p.u) { if (window.cargarGTM) window.cargarGTM(); }
+    if (!p.e) borrarAnalytics();
+  }
+  function borrarAnalytics() {
+    var raiz = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (!/^_ga(_|$)/.test(n)) return;
+      ['', '; domain=' + raiz, '; domain=.' + raiz].forEach(function (z) { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + z; });
+    });
   }
   var caja;
   function mostrar() {

@@ -5,8 +5,12 @@
 url: "https://retuertoyasociados.com"
 baseurl: ""
 
-# Contenedor de Google Tag Manager de esta web.
+# Contenedor de Google Tag Manager propio de esta web. Su Analytics (G-DTBGJWMLQX) va dentro del contenedor, no en el código.
 gtm: "GTM-N9LDQ8J"
+
+# Verificación de la web en Google Search Console y en Bing. No borrar: quitar estos códigos anula la verificación.
+verificacion_google: ""
+verificacion_bing: "95010BC3C75EF6D6437E3019FDC05304"
 
 # Sin tema: la web lleva su propio CSS (assets/styles.css).
 theme: null

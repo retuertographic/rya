@@ -88,8 +88,10 @@ GitHub Pages monta la web con Jekyll al publicar; el visitante recibe HTML está
 
 ## Medición (Tag Manager y Analytics)
 
-- El contenedor de Google Tag Manager se define en `_config.yml` (`gtm`). La web solo carga Tag Manager; Analytics y
-  Google Ads se configuran dentro del contenedor.
+- Tag Manager propio de esta web: `GTM-N9LDQ8J`, definido en `_config.yml` (`gtm`). Dentro lleva su Analytics
+  (`G-DTBGJWMLQX`) y los eventos `enviar_whatsapp`, `pedir_presupuesto`, `llamar` y `enviar_correo`.
+- Tag Manager solo se carga cuando se aceptan las cookies: si se rechazan, no sale ningún dato hacia Google.
+- `verificacion_google` y `verificacion_bing` (en `_config.yml`) no se borran: quitarlos anula la verificación en los buscadores.
 - `assets/medicion.js` (igual en todas las webs) muestra el aviso de cookies, con Consent Mode v2 denegado por defecto, y envía
   estos eventos a `dataLayer`: `clic_whatsapp`, `clic_telefono`, `clic_correo`, `clic_ecliente` y `formulario_enviado`
   (y `solicitud_cita` donde hay citas), con los parámetros `web`, `idioma`, `pagina`, `ubicacion` y `pagina_origen`.

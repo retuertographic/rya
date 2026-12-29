@@ -2,10 +2,12 @@
 El contenedor de esta web se define en _config.yml (gtm). El aviso de cookies y los eventos están en assets/medicion.js. {% endcomment %}<script>window.dataLayer=window.dataLayer||[];(function(){function g(){dataLayer.push(arguments)}var p=null;try{p=JSON.parse(localStorage.getItem('rya_cookies'))}catch(e){}
 var e=p&&p.e?'granted':'denied',u=p&&p.u?'granted':'denied';
 g('consent','default',{analytics_storage:e,ad_storage:u,ad_user_data:u,ad_personalization:u,functionality_storage:'granted',security_storage:'granted'});g('set','ads_data_redaction',true)})();</script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','{{ site.gtm }}');</script>
+<!-- Google Tag Manager: solo se carga si se han aceptado cookies (ahora o en una visita anterior) -->
+<script>window.cargarGTM=function(){if(window.gtmCargado)return;window.gtmCargado=true;
+dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var j=document.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id={{ site.gtm }}';document.head.appendChild(j)};
+(function(){try{var p=JSON.parse(localStorage.getItem('rya_cookies'));if(p&&(p.e||p.u))cargarGTM()}catch(e){}})();</script>
 <!-- End Google Tag Manager -->
+{% if site.verificacion_google != "" %}<meta name="google-site-verification" content="{{ site.verificacion_google }}">
+{% endif %}{% if site.verificacion_bing != "" %}<meta name="msvalidate.01" content="{{ site.verificacion_bing }}">
+{% endif %}
