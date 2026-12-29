@@ -5,6 +5,9 @@
 url: "https://retuertoyasociados.com"
 baseurl: ""
 
+# Contenedor de Google Tag Manager de esta web.
+gtm: "GTM-N9LDQ8J"
+
 # Sin tema: la web lleva su propio CSS (assets/styles.css).
 theme: null
 

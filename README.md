@@ -85,3 +85,13 @@ GitHub Pages monta la web con Jekyll al publicar; el visitante recibe HTML está
   centrado en el motivo); toda tarjeta `.card.prod` que enlaza a una ficha o artículo con foto la muestra.
 - Dominio: al pasar a `retuertoyasociados.com`, cambiar `url` y `baseurl` en `_config.yml`.
 - Para probar en local: `bundle exec jekyll serve` con la gema `github-pages`.
+
+## Medición (Tag Manager y Analytics)
+
+- El contenedor de Google Tag Manager se define en `_config.yml` (`gtm`). La web solo carga Tag Manager; Analytics y
+  Google Ads se configuran dentro del contenedor.
+- `assets/medicion.js` (igual en todas las webs) muestra el aviso de cookies, con Consent Mode v2 denegado por defecto, y envía
+  estos eventos a `dataLayer`: `clic_whatsapp`, `clic_telefono`, `clic_correo`, `clic_ecliente` y `formulario_enviado`
+  (y `solicitud_cita` donde hay citas), con los parámetros `web`, `idioma`, `pagina`, `ubicacion` y `pagina_origen`.
+- Página de gracias (`gracias.html`, sin indexar): el envío solo se cuenta al llegar desde un formulario. El CRM debe redirigir
+  a `https://retuertoyasociados.com/formulario-enviado.html`, que avisa a la web donde está el formulario.

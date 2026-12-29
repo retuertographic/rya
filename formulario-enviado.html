@@ -1,0 +1,25 @@
+---
+layout: null
+sitemap: false
+permalink: /formulario-enviado.html
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitud enviada | Retuerto y Asociados</title>
+<style>body{margin:0;padding:24px;font:16px/1.5 Jost,system-ui,sans-serif;color:#16211C;background:#fff}h1{font-size:22px;margin:0 0 8px}</style>
+</head>
+<body>
+<!-- Destino de la redirección de los formularios del CRM. Se abre dentro del marco del formulario, avisa a la web que lo
+     contiene (la matriz o cualquiera de las webs nicho) y esa web abre su propia página de gracias. No envía ningún dato personal. -->
+<h1>Gracias. Hemos recibido tu solicitud.</h1>
+<p>Un especialista de Retuerto y Asociados te contactará en breve.<br>Thank you. We have received your request and will contact you shortly.</p>
+<script>
+if (window.parent !== window) window.parent.postMessage({ tipo: 'formulario-enviado' }, '*');
+else setTimeout(function () { location.replace('/gracias/'); }, 1500);
+</script>
+</body>
+</html>

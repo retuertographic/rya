@@ -1,7 +1,11 @@
-{% comment %} Partial común del <head> de todas las páginas: Google Tag Manager y el script del banner de cookies. {% endcomment %}<!-- Google Tag Manager -->
+{% comment %} Partial común del <head> de todas las páginas: consentimiento por defecto (Consent Mode v2) y Google Tag Manager.
+El contenedor de esta web se define en _config.yml (gtm). El aviso de cookies y los eventos están en assets/medicion.js. {% endcomment %}<script>window.dataLayer=window.dataLayer||[];(function(){function g(){dataLayer.push(arguments)}var p=null;try{p=JSON.parse(localStorage.getItem('rya_cookies'))}catch(e){}
+var e=p&&p.e?'granted':'denied',u=p&&p.u?'granted':'denied';
+g('consent','default',{analytics_storage:e,ad_storage:u,ad_user_data:u,ad_personalization:u,functionality_storage:'granted',security_storage:'granted'});g('set','ads_data_redaction',true)})();</script>
+<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-N9LDQ8J');</script>
+})(window,document,'script','dataLayer','{{ site.gtm }}');</script>
 <!-- End Google Tag Manager -->
